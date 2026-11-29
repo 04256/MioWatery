@@ -6843,8 +6843,9 @@ function rCset(){
   <div class="is-h">调试</div>
   <div class="is-g"><div class="is-c is-tap" id="cs-lastp"><span class="is-t"><b>查看发给 AI 的内容</b><small>最近一次回复实际发送的提示词，可搜索</small></span><span class="is-chev">${rpSvg('chr')}</span></div></div>
   <div class="is-h">隐私</div>
-  <div class="is-g"><div class="is-c"><span class="is-i" style="background:#8e8e93">${rpSvg('no')}</span><span class="is-t"><b>拉黑此联系人</b></span><span class="is-sw"><input type="checkbox" id="cs-bl" ${p.blocked?'checked':''}><i></i></span></div><div class="is-c"><span class="is-t"><b>被拉黑时 TA 每天最多传讯</b><small>0 表示完全不发，默认 4 条</small></span><input id="cs-bkmax" class="mm-num" type="number" min="0" max="50" step="1" inputmode="numeric" value="${blkMax(cc)}"></div>${p.ublk?`<div class="is-c is-tap" id="cs-ublk-off"><span class="is-t"><b>TA 把你拉黑了</b><small>已 ${blkDur(Date.now()-((p.ublk&&p.ublk.t)||Date.now()))}，TA 会在传讯里决定放不放你出来；点这里可强行解除</small></span></div>`:''}</div>
-  <div class="is-f">拉黑后不能发消息或请求回复，TA 只能给你传讯。可在「联系人」里解除。</div>
+  <div class="is-g"><div class="is-c"><span class="is-i" style="background:#8e8e93">${rpSvg('no')}</span><span class="is-t"><b>拉黑此联系人</b></span><span class="is-sw"><input type="checkbox" id="cs-bl" ${p.blocked?'checked':''}><i></i></span></div></div>
+  <div class="is-f">拉黑后聊天里不能发消息，TA 只能通过「讯息」的传讯联系你，可在「联系人」里解除。</div>
+  <div class="is-g" style="margin-top:14px"><div class="is-c"><span class="is-t"><b>被拉黑时 TA 每天最多传讯</b><small>0 表示完全不发，默认 4 条</small></span><input id="cs-bkmax" type="number" min="0" max="50" step="1" inputmode="numeric" value="${blkMax(cc)}" style="flex:none;width:56px;background:none;border:0;border-radius:0;padding:4px 0;text-align:right;font-size:17px;color:var(--ink)"></div>${p.ublk?`<div class="is-c is-tap" id="cs-ublk-off"><span class="is-t"><b>TA 把你拉黑了</b><small>已 ${blkDur(Date.now()-((p.ublk&&p.ublk.t)||Date.now()))}，TA 会在传讯里决定放不放你出来；点这里可强行解除</small></span></div>`:''}</div>
 </div>`;
   $('#open-chat-memory').onclick=()=>{csetPage='memory';rChatMemory()};
   $('#cs-role-note').onchange=()=>draw();
