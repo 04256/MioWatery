@@ -6415,7 +6415,7 @@ async function shotSelected(){
   const fams=new Set(),pairs=[],tasks=[];
   const add=(r,par)=>{const c=r.cloneNode(true);par.appendChild(c);const A=[r,...r.querySelectorAll('*')],B=[c,...c.querySelectorAll('*')];for(let i=0;i<A.length;i++)pairs.push([A[i],B[i]]);return c};
   const hd=document.querySelector('#v-chat > .bar'),qb=$('#qbar'),ip=$('#inp'),parts=[],okp=e=>e&&e.getBoundingClientRect().height>0;
-  if(okp(hd))parts.push(add(hd,outer));outer.appendChild(wrap);rows.forEach(r=>add(r,wrap));if(okp(qb))parts.push(add(qb,outer));if(okp(ip))parts.push(add(ip,outer));
+  outer.appendChild(wrap);rows.forEach(r=>add(r,wrap));
   for(const [a,b] of pairs){const cs=getComputedStyle(a);shotCopy(cs,b);cs.fontFamily.split(',').forEach(x=>fams.add(x.trim().replace(/^["']|["']$/g,'')));
    if(a instanceof HTMLElement&&!/^(IMG|INPUT|TEXTAREA|BR|VIDEO|CANVAS|SELECT)$/.test(a.tagName)){shotPseudo(a,b,'::before');shotPseudo(a,b,'::after')}
    if(b.tagName==='IMG'){b.removeAttribute('srcset');b.removeAttribute('loading');tasks.push(shotImg(a.currentSrc||a.src,a.clientWidth,a.clientHeight).then(d=>{if(d)b.setAttribute('src',d);else b.removeAttribute('src')}))}
